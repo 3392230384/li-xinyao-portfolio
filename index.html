@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080a0f">
+<title>李鑫垚 · AI Product Manager</title>
+<style>
+:root{--bg:#080a0f;--panel:#10141d;--panel2:#151b27;--text:#f3f5f8;--muted:#9aa4b4;--line:rgba(255,255,255,.12);--cyan:#8de6dc;--violet:#a8a1ff;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+#progress{position:fixed;z-index:30;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.cursor{position:fixed;z-index:50;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#fff;mix-blend-mode:difference;transform:translate(-50%,-50%)}.cursor-ring{position:fixed;z-index:49;pointer-events:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:50%;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+header{position:fixed;z-index:20;top:0;left:0;width:100%;padding:20px 4vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#080a0fee,transparent);backdrop-filter:blur(8px)}
+.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#e8edf5}.status{font-size:10px;letter-spacing:.15em;color:var(--cyan);border:1px solid #8de6dc55;padding:5px 10px;border-radius:30px}
+nav{display:flex;gap:25px;font-size:12px;color:#b5bdc9}nav a{transition:color .2s}nav a:hover{color:var(--cyan)}
+section{min-height:100vh;padding:120px max(6vw,24px) 80px;scroll-snap-align:start;display:flex;align-items:center;position:relative}
+.wrap{width:100%;max-width:var(--max);margin:auto}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin-bottom:18px}.section-title{font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-.045em;margin:0 0 24px}.lead{color:#b4bdca;font-size:clamp(16px,1.6vw,20px);max-width:680px}
+#hero{padding-top:130px;overflow:hidden;background:radial-gradient(ellipse at 75% 38%,#222544 0%,transparent 42%),radial-gradient(ellipse at 20% 80%,#12312f66 0%,transparent 40%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.hero-kicker{font-size:13px;color:#c5ccd7;letter-spacing:.08em}.hero-title{font-size:clamp(54px,9vw,112px);line-height:.98;letter-spacing:-.075em;margin:20px 0 24px}.hero-title span{display:block;color:transparent;-webkit-text-stroke:1px #d7e4e6}.hero-desc{font-size:17px;color:#aeb8c7;max-width:520px}.tags{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0}.tag{border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:11px;color:#cbd3df}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid #ffffff44;border-radius:40px;padding:11px 18px;font-size:12px;transition:.25s}.btn.primary{background:#e8f5f1;color:#10151a;border-color:#e8f5f1}.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.orbit-stage{height:440px;position:relative;perspective:1000px;display:grid;place-items:center}.orbit-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#a8a1ff33,transparent 68%);filter:blur(12px)}.orbit{position:relative;width:260px;height:320px;transform-style:preserve-3d;animation:orbit 32s linear infinite}.orbit-card{position:absolute;left:50%;top:50%;width:178px;height:230px;margin:-115px 0 0 -89px;border-radius:18px;border:1px solid #ffffff33;background:linear-gradient(145deg,#29354a,#111722 65%);box-shadow:0 20px 60px #0008;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden;backface-visibility:hidden}.orbit-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,#8de6dc55,transparent 38%),linear-gradient(145deg,transparent,#0a0d15)}.orbit-card strong,.orbit-card small{position:relative}.orbit-card strong{font-size:16px}.orbit-card small{font-size:10px;color:#b8c4d0}.orbit-card:nth-child(1){transform:rotateY(0deg) translateZ(255px)}.orbit-card:nth-child(2){transform:rotateY(60deg) translateZ(255px)}.orbit-card:nth-child(3){transform:rotateY(120deg) translateZ(255px)}.orbit-card:nth-child(4){transform:rotateY(180deg) translateZ(255px)}.orbit-card:nth-child(5){transform:rotateY(240deg) translateZ(255px)}.orbit-card:nth-child(6){transform:rotateY(300deg) translateZ(255px)}@keyframes orbit{to{transform:rotateY(360deg)}}
+.scroll-note{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:#788394}
+#about{background:#0b0e15;overflow:hidden}#water{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}.about-content{position:relative}.about-quote{font-size:clamp(24px,3.4vw,42px);max-width:850px;line-height:1.45;margin:0 0 48px}.about-quote em{font-style:normal;color:var(--cyan)}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill{background:#141a25cc;border:1px solid var(--line);padding:22px;border-radius:15px;min-height:145px;transition:.3s}.skill:hover{transform:translateY(-5px);border-color:#8de6dc88}.skill b{font-size:15px}.skill p{font-size:12px;color:var(--muted);margin:9px 0 0}
+#career{background:linear-gradient(130deg,#0a0d14,#101421)}.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.career-card,.project-card,.thought{position:relative;background:linear-gradient(145deg,#171e2a,#10141d);border:1px solid var(--line);border-radius:18px;padding:25px;overflow:hidden;transition:.3s}.career-card:hover,.project-card:hover,.thought:hover{transform:translateY(-5px);border-color:#a8a1ff88}.career-card h3,.project-card h3{font-size:19px;margin:0 0 8px}.meta{font-size:11px;color:var(--cyan);letter-spacing:.08em}.career-card p,.project-card p,.thought p{font-size:13px;color:#aeb8c7;margin:10px 0 0}.hint{font-size:11px;color:#798494;margin-top:24px}
+#projects{background:#090c13}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project-card{min-height:250px}.project-card .number{font-size:12px;color:#717e91;letter-spacing:.15em}.project-card .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{font-size:10px;color:#b6c3d1;background:#ffffff0b;padding:5px 9px;border-radius:30px}
+#honors{background:#10131c}.honor-layout{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}.honor-list{border-top:1px solid var(--line)}.honor{display:flex;justify-content:space-between;gap:20px;padding:19px 0;border-bottom:1px solid var(--line);font-size:14px}.honor span:last-child{color:var(--muted);font-size:12px;text-align:right}
+#thoughts{background:#090c13}.thoughts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:13px}.thought{min-height:220px}.thought.big{background:linear-gradient(135deg,#25343a,#171b2b)}.thought .quote{font-size:23px;line-height:1.45;margin:12px 0}
+#contact{background:radial-gradient(ellipse at 50% 100%,#19373555,transparent 55%),#080a0f;text-align:center}.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}.foot{position:absolute;bottom:22px;left:0;width:100%;text-align:center;color:#687384;font-size:10px;letter-spacing:.1em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){nav{gap:12px}nav a{font-size:10px}.hero-grid{grid-template-columns:1fr}.orbit-stage{height:330px;transform:scale(.8);margin-top:-20px}.grid6{grid-template-columns:repeat(2,1fr)}.honor-layout{grid-template-columns:1fr;gap:20px}.thoughts{grid-template-columns:1fr 1fr}.thought.big{grid-column:1/-1}}
+@media(max-width:560px){header{padding:14px 18px}.brand{font-size:11px}nav{gap:9px}nav a:nth-child(2),nav a:nth-child(4){display:none}section{padding:100px 20px 70px;min-height:auto}#hero{min-height:100vh}.hero-title{font-size:60px}.orbit-stage{height:280px;transform:scale(.66);margin:-35px -50px -15px}.grid6,.timeline,.projects,.thoughts{grid-template-columns:1fr}.thought.big{grid-column:auto}.skill{min-height:unset}.honor{font-size:12px}.cursor,.cursor-ring{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div><div class="cursor"></div><div class="cursor-ring"></div>
+<header><a class="brand" href="#hero">LI XINYAO · PORTFOLIO</a><nav><a href="#about">关于</a><a href="#career">经历</a><a href="#projects">项目</a><a href="#honors">荣誉</a><a href="#thoughts">思考</a><a href="#contact">联系</a></nav><span class="status">AI PRODUCT · 2027</span></header>
+<section id="hero">
+ <div class="wrap hero-grid">
+  <div class="reveal">
+   <div class="hero-kicker">PRODUCT THINKING · DATA INSIGHT · AI EXPLORATION</div>
+   <h1 class="hero-title">李鑫垚<span>AI 产品经理</span></h1>
+   <p class="hero-desc">以数据分析和技术理解为基础，持续探索 AI 产品与业务场景的结合。</p>
+   <div class="tags"><span class="tag">产品设计</span><span class="tag">数据分析</span><span class="tag">AI 应用</span><span class="tag">商业洞察</span></div>
+   <div class="actions"><a class="btn primary" href="#projects">查看项目作品 ↗</a><a class="btn" href="#contact">联系我</a></div>
+  </div>
+  <div class="orbit-stage reveal"><div class="orbit-glow"></div><div class="orbit">
+   <div class="orbit-card"><strong>AI PRODUCT</strong><small>从需求到价值</small></div><div class="orbit-card"><strong>DATA INSIGHT</strong><small>从数据发现问题</small></div><div class="orbit-card"><strong>USER VALUE</strong><small>以用户为中心</small></div><div class="orbit-card"><strong>AI EXPLORATION</strong><small>探索智能应用</small></div><div class="orbit-card"><strong>PRODUCT THINKING</strong><small>连接技术与业务</small></div><div class="orbit-card"><strong>CONTINUOUS GROWTH</strong><small>持续学习与迭代</small></div>
+  </div></div>
+ </div><div class="scroll-note">SCROLL TO EXPLORE　↓</div>
+</section>
+<section id="about"><canvas id="water"></canvas><div class="wrap about-content reveal">
+ <div class="eyebrow">01 / ABOUT ME</div><h2 class="section-title">关于我</h2>
+ <p class="about-quote">我相信好的产品，不只是功能的堆叠，而是把复杂技术转化为<em>真实、可感知的用户价值。</em></p>
+ <div class="grid6">
+  <article class="skill"><b>产品思维</b><p>关注用户需求、业务目标与产品价值之间的连接。</p></article>
+  <article class="skill"><b>数据分析</b><p>具备 SQL、数据清洗与业务数据复盘经验。</p></article>
+  <article class="skill"><b>AI 应用探索</b><p>关注 AI 工具在实际业务流程中的落地与提效。</p></article>
+  <article class="skill"><b>跨领域学习</b><p>机械设计及自动化专业背景，具备技术理解基础。</p></article>
+  <article class="skill"><b>结果导向</b><p>关注问题定位、方案执行与结果验证。</p></article>
+  <article class="skill"><b>持续迭代</b><p>通过复盘与反馈持续优化产品和工作方法。</p></article>
+ </div>
+ <p class="hint">哈尔滨工程大学 · 机械设计及其自动化 · 本科（2023.09—2027.06）</p>
+</div></section>
+<section id="career"><div class="wrap reveal">
+ <div class="eyebrow">02 / EXPERIENCE</div><h2 class="section-title">经历轨迹</h2><p class="lead">从企业数据需求到校园用户运营，关注信息如何转化为业务价值。</p>
+ <div class="timeline" style="margin-top:36px">
+  <article class="career-card"><div class="meta">2024.06 — 2024.09 · 亚信科技（深圳）</div><h3>数据分析实习生｜平台运维方向</h3>
+   <p><b>数据分析：</b>负责业务数据统计、报表整理及数据核对，为项目实施提供数据支撑，提高数据整理效率。</p>
+   <p><b>需求协同：</b>参与客户需求沟通、需求整理及项目推进，了解大数据项目实施流程与企业交付模式。</p>
+   <p><b>平台运维：</b>参与平台稳定性维护及问题排查，独立完成部分开发模块搭建。</p>
+  </article>
+  <article class="career-card"><div class="meta">CAMPUS OPERATIONS</div><h3>校园官方平台运营</h3>
+   <p><b>内容运营：</b>负责校园官方平台内容策划与运营，累计获得 10W+ 浏览量。</p>
+   <p><b>用户运营：</b>维护客服账号，累计服务 5000+ 用户咨询，持续优化沟通流程与用户体验。</p>
+   <p><b>组织协同：</b>曾任学生会主席团成员、组织部部长及班长，参与学院活动策划、资源协调和团队管理。</p>
+  </article>
+ </div>
+</div></section>
+<section id="projects"><div class="wrap reveal">
+ <div class="eyebrow">03 / SELECTED WORK</div><h2 class="section-title">项目作品</h2><p class="lead">围绕模型部署效率与实际识别表现，完成模型优化和实验分析。</p>
+ <div class="projects" style="margin-top:34px">
+  <article class="project-card" style="grid-column:1/-1"><div class="number">PROJECT 01 · COMPUTER VISION</div><h3>恶劣天气下轻量化车辆目标检测项目</h3>
+   <p><b>模型优化：</b>完成 BN 层剪枝方案复现，参与稀疏训练、模型剪枝及模型微调。</p>
+   <p><b>实验分析：</b>负责实验设计、参数调优、性能对比及论文撰写，具备英文文献阅读与代码复现能力。</p>
+   <p><b>项目成果：</b>模型权重降低 50%，识别精度及推理速度基本保持稳定，提高部署效率。</p>
+   <div class="chips"><span class="chip">目标检测</span><span class="chip">BN 层剪枝</span><span class="chip">稀疏训练</span><span class="chip">模型微调</span><span class="chip">实验分析</span></div>
+  </article>
+  <article class="project-card"><div class="number">PROJECT 02 · DATA ANALYSIS</div><h3>企业业务数据统计与报表支持</h3><p>在亚信科技实习期间，参与业务数据统计、报表整理、数据核对及客户需求沟通，为项目实施提供数据支撑。</p><div class="chips"><span class="chip">数据统计</span><span class="chip">报表整理</span><span class="chip">需求沟通</span></div></article>
+  <article class="project-card"><div class="number">PROJECT 03 · USER OPERATIONS</div><h3>校园官方平台内容与用户运营</h3><p>负责内容策划与运营，累计获得 10W+ 浏览量；维护客服账号，累计服务 5000+ 用户咨询，并持续优化沟通流程。</p><div class="chips"><span class="chip">内容运营</span><span class="chip">用户运营</span><span class="chip">服务流程优化</span></div></article>
+ </div>
+</div></section>
+<section id="honors"><div class="wrap honor-layout reveal">
+ <div><div class="eyebrow">04 / HONORS</div><h2 class="section-title">荣誉与<br>教育背景</h2><p class="lead">保持好奇，持续积累。</p></div>
+ <div><div class="honor-list">
+  <div class="honor"><strong>美国大学生数学建模竞赛 H 奖</strong><span>2024</span></div>
+  <div class="honor"><strong>中国国际大学生创新创业大赛省铜奖</strong><span>省级</span></div>
+  <div class="honor"><strong>多次优秀学生奖学金</strong><span>在校期间</span></div>
+  <div class="honor"><strong>哈尔滨工程大学 · 机械设计及其自动化</strong><span>本科 · 2023.09—2027.06</span></div>
+  <div class="honor"><strong>大学英语六级（CET-6）</strong><span>证书</span></div>
+ </div></div>
+</div></section>
+<section id="thoughts"><div class="wrap reveal">
+ <div class="eyebrow">05 / NOTES & IDEAS</div><h2 class="section-title">关于 AI 与产品的思考</h2>
+ <div class="thoughts">
+  <article class="thought big"><div class="meta">01 · PRODUCT VALUE</div><div class="quote">AI 的价值不止于“能回答”，更在于能否真正融入工作流。</div><p>将技术能力转化为可理解、可使用、可验证的用户价值，是产品设计的重要课题。</p></article>
+  <article class="thought"><div class="meta">02 · DATA</div><h3>数据是发现问题的起点</h3><p>指标变化本身不是结论。理解口径、拆解过程、验证原因，才能形成有效决策。</p></article>
+  <article class="thought"><div class="meta">03 · PRODUCT</div><h3>技术需要被翻译</h3><p>产品经理需要把技术能力转化为用户听得懂、愿意用、能持续获得价值的方案。</p></article>
+ </div>
+</div></section>
+<section id="contact"><div class="wrap reveal">
+ <div class="eyebrow">06 / CONTACT</div><h2 class="section-title">Let's build<br>something meaningful.</h2><p class="lead" style="margin:auto">期待交流 AI 产品、数据智能与产品创新。</p>
+ <div class="contact-links"><a class="btn primary" href="#contact">联系方式待补充</a><a class="btn" href="#" onclick="alert('请替换为你的 GitHub 或个人社交主页链接');return false">GitHub / 社交主页</a></div>
+ <p class="hint">为保护隐私，电话和邮箱暂不公开；确认后可在此添加联系方式与简历入口。</p>
+</div><div class="foot">© 2026 LI XINYAO · PERSONAL PORTFOLIO</div></section>
+<script>
+const progress=document.getElementById('progress');
+function update(){const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}
+addEventListener('scroll',update,{passive:true});update();
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cur=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');let mx=0,my=0,rx=0,ry=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function follow(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)}follow();
+document.querySelectorAll('a,.career-card,.project-card,.skill').forEach(el=>{el.addEventListener('mouseenter',()=>{ring.style.width='54px';ring.style.height='54px'});el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px'})});
+// Lightweight animated water-like background (2D canvas fallback; no external dependencies)
+const canvas=document.getElementById('water'),ctx=canvas.getContext('2d');let w,h,t=0;
+function resize(){w=canvas.width=canvas.clientWidth*devicePixelRatio;h=canvas.height=canvas.clientHeight*devicePixelRatio}addEventListener('resize',resize);resize();
+function draw(){if(!canvas.isConnected)return;t+=.006;ctx.clearRect(0,0,w,h);for(let k=0;k<12;k++){ctx.beginPath();for(let x=0;x<=w;x+=12){let y=h*(.25+k*.055)+Math.sin(x*.004+t+k*.45)*18*devicePixelRatio+Math.sin(x*.009-t*.7+k)*8*devicePixelRatio;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=`rgba(${120+k*2},${190+k*2},${210+k},${.018})`;ctx.lineWidth=18*devicePixelRatio;ctx.stroke()}requestAnimationFrame(draw)}draw();
+</script>
+</body></html>
